@@ -16,6 +16,16 @@
     main { max-width: 46rem; margin: clamp(1.25rem, 7vh, 4rem) auto; }
     h1 { margin: 0; font: bold clamp(2.4rem, 9vw, 4.25rem)/1.1 Georgia, serif; }
     .intro { margin: 0.65rem 0 1.5rem; font-size: clamp(1.125rem, 3vw, 1.4rem); }
+    .radio {
+      margin-bottom: 1.75rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid #d7cab6;
+      border-radius: 0.55rem;
+      background: #f3ecdf;
+    }
+    .radio h2 { margin: 0; font: bold 1.5rem/1.2 Georgia, serif; }
+    .radio p { margin: 0.4rem 0 0.6rem; }
+    .radio a { display: inline-block; padding: 0.5rem 0; font-weight: 700; }
     figure { margin: 0; }
     iframe {
       display: block;
@@ -36,6 +46,11 @@
   <main>
     <h1>Aunty Tracey</h1>
     <p class="intro">Coming soon. But in the meantime&hellip;</p>
+    <section class="radio" aria-labelledby="radio-heading">
+      <h2 id="radio-heading">Aussie As on 3WAY FM</h2>
+      <p>Catch up on Tracey’s weekly radio show.</p>
+      <a href="https://3wayfm.org.au/programs/aussie-as/">Listen to Aussie As replays</a>
+    </section>
     <figure>
       <iframe
         width="560"
