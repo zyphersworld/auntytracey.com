@@ -6,15 +6,47 @@
   <title>Aunty Tracey</title>
   <meta name="robots" content="noindex">
   <style>
-    body { margin: 0; padding: 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #27231e; background: #faf7ef; }
-    main { max-width: 38rem; margin: 12vh auto 0; }
-    h1 { font: bold clamp(2.4rem, 9vw, 4.25rem)/1.1 Georgia, serif; }
+    body {
+      margin: 0;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      font: 1.125rem/1.6 system-ui, sans-serif;
+      color: #27231e;
+      background: #faf7ef;
+    }
+    main { max-width: 46rem; margin: clamp(1.25rem, 7vh, 4rem) auto; }
+    h1 { margin: 0; font: bold clamp(2.4rem, 9vw, 4.25rem)/1.1 Georgia, serif; }
+    .intro { margin: 0.65rem 0 1.5rem; font-size: clamp(1.125rem, 3vw, 1.4rem); }
+    figure { margin: 0; }
+    iframe {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 200px;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 0.55rem;
+      background: #27231e;
+    }
+    figcaption { margin-top: 0.75rem; font-size: 1rem; }
+    a { color: #533424; text-underline-offset: 0.17em; }
+    a:focus-visible, iframe:focus-visible { outline: 3px solid #533424; outline-offset: 4px; }
   </style>
 </head>
 <body>
   <main>
     <h1>Aunty Tracey</h1>
-    <p>This site is coming soon.</p>
+    <p class="intro">Coming soon. But in the meantime&hellip;</p>
+    <figure>
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube-nocookie.com/embed/ZvlSg5TjhW4"
+        title="Joyride — Aunty Tracey’s Cookies (official video)"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen></iframe>
+      <figcaption><a href="https://www.youtube.com/watch?v=ZvlSg5TjhW4">Watch on YouTube</a></figcaption>
+    </figure>
   </main>
 </body>
 </html>
