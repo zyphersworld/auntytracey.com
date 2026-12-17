@@ -106,13 +106,14 @@ vec3 calcNormal(vec3 p, float t){
 }
 float softShadow(vec3 ro, vec3 rd, float k){
   float res = 1.0, t = 0.012;
-  for (int i = 0; i < 48; i++){
+  for (int i = 0; i < 64; i++){
     float h = map(ro + rd*t).x;
     res = min(res, k*h/t);
-    t += clamp(h, 0.008, 0.2);
-    if (res < 0.003 || t > 5.0) break;
+    t += clamp(h, 0.006, 0.08);
+    if (res < 0.003 || t > 4.0) break;
   }
-  return clamp(res, 0.0, 1.0);
+  res = clamp(res, 0.0, 1.0);
+  return res*res*(3.0 - 2.0*res);
 }
 float calcAO(vec3 p, vec3 n){
   float o = 0.0, s = 1.0;

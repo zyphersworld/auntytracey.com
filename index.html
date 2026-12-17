@@ -47,7 +47,7 @@
  --wall:#a85a3c;--wall-art:repeating-linear-gradient(0deg,#00000030 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#00000024 0 2px,transparent 2px 48px),linear-gradient(#b4664a,#8d4630);--floor:linear-gradient(#8b8f96,#5e626a)}
 :root[data-era="90"]{--accent:#702765;--case:#8468ad;--case2:#4d356e;--rim:#271732;--glass:#fbe0f2;--glass2:#dfb5de;--edge:#362445;--knob:#e8b671;--radius:33px 23px 42px 23px;--screen:24px;--wood:radial-gradient(circle,#ffe8ee55 2px,transparent 3px) 0 0/20px 20px;--type:system-ui,sans-serif;
  --wall:#3f6fa8;--wall-art:radial-gradient(circle,#ffd35a40 0 3px,transparent 4px) 0 0/34px 34px,linear-gradient(#4a7cb6,#2f5687);--floor:linear-gradient(#2f8f5a,#1d6a40);
- --mask:repeating-linear-gradient(90deg,#ff2a2a55 0 1px,#2aff2a55 1px 2px,#2a2aff55 2px 3px),linear-gradient(transparent calc(33% - 1px),#0006 calc(33% - 1px) 33%,transparent 33% calc(66% - 1px),#0006 calc(66% - 1px) 66%,transparent 66%)}
+ --mask:repeating-linear-gradient(90deg,#ff2a2a22 0 1px,#2aff2a22 1px 2px,#2a2aff22 2px 3px),linear-gradient(transparent calc(33% - 1px),#0006 calc(33% - 1px) 33%,transparent 33% calc(66% - 1px),#0006 calc(66% - 1px) 66%,transparent 66%)}
 :root[data-era="00"]{--accent:#204c82;--case:#b5c6d7;--case2:#4e6482;--rim:#202e44;--glass:#e5faff;--glass2:#aecce6;--edge:#273b57;--knob:#dae9f5;--radius:17px;--screen:8px;--line:4px;--rail:94px;--wood:linear-gradient(180deg,#fff7,transparent 28%,#2d405e60);--type:system-ui,sans-serif;
  --wall:#c7c9c4;--wall-art:linear-gradient(#d3d5cf,#b5b8b2);--floor:repeating-linear-gradient(90deg,#b48a5c 0 120px,#a67c50 120px 121px,#b48a5c 121px 240px);
  --mask:repeating-linear-gradient(90deg,#0000002a 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#0000002a 0 1px,transparent 1px 4px);
@@ -124,7 +124,12 @@ h1,h2,p,figure{margin:0}
 .radio-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.43fr);gap:1rem;align-items:center}
 .frequency{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:.4rem;background:repeating-radial-gradient(circle,#31202d 0 2px,#44303f 3px 5px);border:3px solid #211421;color:#fff4c9;transform:rotate(9deg);box-shadow:5px 6px var(--accent);width:min(100%,190px);justify-self:center;font-weight:900;font-size:clamp(.78rem,2.5vw,1.5rem);line-height:1}
 .frequency span{display:block;border-radius:50%;padding:.63em;background:#6f2037}
+.replay-stage{margin-top:clamp(.8rem,3cqi,1.4rem);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+.replay-stage .play{margin:0}
+.replay-stage p{margin:0;flex:1 1 16rem;font-size:.92rem;opacity:.8}
+.replay-stage iframe{display:block;width:100%;height:clamp(300px,58cqi,400px);border:3px solid var(--ink);border-radius:12px;background:#231720}
 .movie{width:min(100%,610px);margin-top:1rem}
+@container (min-width:520px){.video-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(.8rem,3cqi,1.6rem);align-items:center}.video-card .movie{margin:0}.video-card h2{font-size:clamp(2rem,6.6cqi,4.2rem)}}
 .video-stage{width:100%;aspect-ratio:16/9;min-height:180px;background:#231720;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;overflow:hidden}
 .video-stage iframe{width:100%;height:100%;min-height:180px;border:0}
 .play{margin:.75rem;padding:.7rem 1rem}
@@ -276,9 +281,10 @@ h1,h2,p,figure{margin:0}
       <div><p class="eyebrow">02 / The radio room</p><h2 id="radio-title">Aussie As</h2><p class="lede">Catch up on Tracey’s weekly radio show on 3WAY FM 103.7.</p><a class="action" href="https://3wayfm.org.au/programs/aussie-as/">Listen to Aussie As replays&nbsp; ↗</a></div>
       <div class="frequency" aria-hidden="true"><span>103.7<br>FM</span></div>
      </div>
+     <div class="replay-stage" id="replay-stage" hidden><button class="action play" type="button" id="play-replays">▶ Play the replays here</button><p>The player comes from 3WAY FM’s podcast host and loads only when you press play.</p></div>
     </section>
-    <section class="channel" id="video" aria-labelledby="video-title">
-     <p class="eyebrow">03 / Music television</p><h2 id="video-title">Aunty Tracey’s Cookies</h2><p class="lede">The official music video by Joyride.</p>
+    <section class="channel video-card" id="video" aria-labelledby="video-title">
+     <div><p class="eyebrow">03 / Music television</p><h2 id="video-title">Aunty Tracey’s Cookies</h2><p class="lede">The official music video by Joyride.</p></div>
      <figure class="movie">
       <div class="video-stage" id="video-stage" hidden><button class="action play" type="button" id="play">▶ Load the YouTube player</button></div>
       <figcaption><a href="https://www.youtube.com/watch?v=ZvlSg5TjhW4">Watch on YouTube</a></figcaption>

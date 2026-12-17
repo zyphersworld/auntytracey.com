@@ -18,7 +18,7 @@ export const D = `
 #define FRONT 1.6
 #endif
 #ifndef SHADOW_K
-#define SHADOW_K 12.0
+#define SHADOW_K 7.0
 #endif
 #ifndef EXPOSURE
 #define EXPOSURE 1.0

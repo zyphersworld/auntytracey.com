@@ -132,6 +132,22 @@ play.addEventListener('click', () => {
   f.focus();
 });
 
+/* ---------- Aussie As replays, only when asked ---------- */
+// 3WAY FM publishes the show's replays through Omny Studio and uses this
+// same player on its own program page. Nothing from Omny loads before the
+// press, so the page stays light and makes no third-party requests.
+const replays = $('replay-stage'), playReplays = $('play-replays');
+replays.hidden = false;
+playReplays.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://omny.fm/shows/aussie-as/playlists/podcast/embed?style=cover';
+  f.title = 'Aussie As replays from 3WAY FM';
+  f.allow = 'autoplay; clipboard-write';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  replays.replaceChildren(f);
+  f.focus();
+});
+
 /* ---------- the 3D room ---------- */
 let room = null, wanted = root.classList.contains('tv3d-pending'), booting = null, unavailable = false;
 const capable = 'WebGL2RenderingContext' in window;
