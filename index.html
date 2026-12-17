@@ -1,67 +1,316 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-era="70">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aunty Tracey</title>
-  <meta name="robots" content="noindex">
-  <style>
-    body {
-      margin: 0;
-      padding: clamp(1rem, 4vw, 2.5rem);
-      font: 1.125rem/1.6 system-ui, sans-serif;
-      color: #27231e;
-      background: #faf7ef;
-    }
-    main { max-width: 46rem; margin: clamp(1.25rem, 7vh, 4rem) auto; }
-    h1 { margin: 0; font: bold clamp(2.4rem, 9vw, 4.25rem)/1.1 Georgia, serif; }
-    .intro { margin: 0.65rem 0 1.5rem; font-size: clamp(1.125rem, 3vw, 1.4rem); }
-    .radio {
-      margin-bottom: 1.75rem;
-      padding: clamp(1rem, 4vw, 1.5rem);
-      border: 1px solid #d7cab6;
-      border-radius: 0.55rem;
-      background: #f3ecdf;
-    }
-    .radio h2 { margin: 0; font: bold 1.5rem/1.2 Georgia, serif; }
-    .radio p { margin: 0.4rem 0 0.6rem; }
-    .radio a { display: inline-block; padding: 0.5rem 0; font-weight: 700; }
-    figure { margin: 0; }
-    iframe {
-      display: block;
-      width: 100%;
-      height: auto;
-      min-height: 200px;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 0.55rem;
-      background: #27231e;
-    }
-    figcaption { margin-top: 0.75rem; font-size: 1rem; }
-    a { color: #533424; text-underline-offset: 0.17em; }
-    a:focus-visible, iframe:focus-visible { outline: 3px solid #533424; outline-offset: 4px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tune in to Aunty Tracey, catch up on Aussie As on 3WAY FM and watch Joyride’s Aunty Tracey’s Cookies.">
+<title>Aunty Tracey · Tune In</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light; --room:#eac985;--room2:#fce8ad;--ink:#2a151e;--accent:#a72b25;--paper:#fff3c9;
+ --case:#ad622f;--case2:#56241a;--rim:#2b1d20;--glass:#f8d878;--glass2:#f2a63f;--edge:#3b2423;
+ --knob:#ffc777;--radius:36px;--screen:20px;--line:6px;--rail:116px;--wood:repeating-linear-gradient(4deg,#35181030 0 1px,transparent 2px 9px);
+ --type:Georgia,serif;--plate:#471f20;--plate-ink:#fff1c6;
+}
+:root[data-era="40"]{--room:#542135;--room2:#b56f54;--ink:#321c21;--accent:#93253a;--paper:#fff0ce;--case:#972d44;--case2:#3c122c;--rim:#58203c;--glass:#ffdc9d;--glass2:#d78c5f;--edge:#3a1528;--knob:#ffd186;--radius:80px 80px 20px 20px;--screen:70px 70px 12px 12px;--line:8px;--wood:repeating-linear-gradient(90deg,#260b2c65 0 8px,transparent 15px 32px,#f9755433 42px 48px)}
+:root[data-era="50"]{--room:#b3d6bb;--room2:#f4e6c2;--accent:#6e2e3d;--case:#f0af9e;--case2:#8d454c;--rim:#453333;--glass:#f8ebc8;--glass2:#e8d5a7;--edge:#593d41;--knob:#fff4d8;--radius:63px;--screen:44px;--line:5px;--wood:linear-gradient(135deg,#fff7,transparent 38%)}
+:root[data-era="60"]{--room:#c2cf9c;--room2:#f9ebaa;--accent:#22503d;--case:#98a86a;--case2:#425147;--rim:#30362d;--glass:#f7ebb0;--glass2:#b4c68a;--edge:#354235;--knob:#e9dfb7;--radius:31px 31px 57px 57px;--screen:36px 28px 36px 28px;--wood:linear-gradient(160deg,#fff5,transparent 45%)}
+:root[data-era="80"]{--room:#bcb9cb;--room2:#eae2eb;--accent:#71245c;--case:#afafb9;--case2:#4d4a5b;--rim:#23212e;--glass:#ece0f4;--glass2:#c6b5e2;--edge:#272231;--knob:#faf4fb;--radius:9px;--screen:13px;--line:5px;--wood:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 4px);--type:system-ui,sans-serif}
+:root[data-era="90"]{--room:#e8b0be;--room2:#f5e2ad;--accent:#702765;--case:#8468ad;--case2:#4d356e;--rim:#271732;--glass:#fbe0f2;--glass2:#dfb5de;--edge:#362445;--knob:#e8b671;--radius:33px 23px 42px 23px;--screen:24px;--wood:radial-gradient(circle,#ffe8ee55 2px,transparent 3px) 0 0/20px 20px;--type:system-ui,sans-serif}
+:root[data-era="00"]{--room:#b4c9df;--room2:#e7f5fa;--accent:#204c82;--case:#b5c6d7;--case2:#4e6482;--rim:#202e44;--glass:#e5faff;--glass2:#aecce6;--edge:#273b57;--knob:#dae9f5;--radius:17px;--screen:8px;--line:4px;--rail:94px;--wood:linear-gradient(180deg,#fff7,transparent 28%,#2d405e60);--type:system-ui,sans-serif}
+:root[data-era="10"]{--room:#ced3db;--room2:#eff4f9;--accent:#304e67;--case:#3f4856;--case2:#161c26;--rim:#141820;--glass:#f1f4f6;--glass2:#c1d6da;--edge:#20232c;--knob:#e6eef4;--radius:4px;--screen:2px;--line:3px;--rail:86px;--wood:linear-gradient(140deg,#fff4,transparent 24%);--type:system-ui,sans-serif}
+:root[data-era="now"]{--room:#cfddd4;--room2:#f6f7e8;--accent:#315846;--case:#3a4e49;--case2:#182c26;--rim:#172923;--glass:#f1f2d7;--glass2:#bce1cc;--edge:#1e332c;--knob:#e2f1da;--radius:15px;--screen:8px;--line:2px;--rail:88px;--wood:linear-gradient(140deg,#fff3,transparent 45%);--type:system-ui,sans-serif}
+:root[data-era="30"]{--room:#bac8f1;--room2:#efe3f9;--accent:#4c3c93;--case:#9b91f0;--case2:#423b7e;--rim:#34255b;--glass:#f6edff;--glass2:#c4bcfb;--edge:#483877;--knob:#ebe9ff;--radius:48px 20px;--screen:33px 12px;--line:3px;--rail:92px;--wood:linear-gradient(125deg,#f9c1ef99,transparent 45%,#75fbf277);--type:system-ui,sans-serif}
+:root[data-era="2040"]{--room:#a4dcd9;--room2:#e2f9ee;--accent:#135a63;--case:#53999f;--case2:#163f4f;--rim:#183847;--glass:#e1fff1;--glass2:#a7dce4;--edge:#184854;--knob:#c9fff5;--radius:70px 46px 24px 24px;--screen:53px 33px 16px 16px;--line:3px;--rail:90px;--wood:repeating-linear-gradient(120deg,#c6fff54d 0 1px,transparent 1px 22px);--type:system-ui,sans-serif}
+:root[data-era="2050"]{--room:#b5a8dc;--room2:#f6d9ec;--accent:#6d276a;--case:#ce8dc7;--case2:#573768;--rim:#3f2856;--glass:#ffecf8;--glass2:#e7baf0;--edge:#542653;--knob:#ffdfad;--radius:100px 38px 100px 38px;--screen:82px 27px 80px 30px;--line:4px;--rail:92px;--wood:radial-gradient(ellipse at top,#f6fede99,transparent 60%),linear-gradient(145deg,#fff4,transparent 25%,#bd79f75e);--type:system-ui,sans-serif}
+body{margin:0;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 50% -5%,var(--room2) 28%,transparent 75%),radial-gradient(circle,#522f3221 1px,transparent 1.4px) 0 0/8px 8px,var(--room);min-height:100vh}
+a{color:var(--accent);text-underline-offset:.18em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.rail :focus-visible{outline-color:var(--plate-ink);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:-8rem;padding:.6rem 1rem;background:var(--paper);z-index:3}.skip:focus{top:1rem}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+.site-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.25rem 0;color:#2a151e}
+.wordmark,.ident,.eyebrow,.screen-id,.rail-label,.section-tag{font-weight:850;text-transform:uppercase;letter-spacing:.12em}
+.wordmark,.ident{border:2px solid #3b2423;border-radius:30px;background:#fff1c6;box-shadow:2px 3px #3b2423;padding:.28rem .65rem;font-size:.75rem}
+.ident .dot,.screen-id .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#b92c24;vertical-align:.12em;margin-right:.25em}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:clamp(.65rem,2.1vw,1.4rem);position:relative;padding:clamp(.6rem,2.5vw,1.65rem);border:var(--line) solid var(--edge);border-radius:var(--radius);background:var(--wood),linear-gradient(160deg,var(--case),var(--case2));isolation:isolate;box-shadow:inset 0 2px 0 #fff7,inset 0 -8px #19090c38,0 9px 0 var(--edge),0 24px 34px #31142145}
+.face{min-width:0;border:clamp(5px,1.35vw,15px) solid var(--rim);border-radius:var(--screen);background:var(--glass);box-shadow:0 2px 0 #fff5,0 -2px 0 #0005}
+.screen{position:relative;isolation:isolate;border-radius:inherit;background:radial-gradient(ellipse at 42% 0%,var(--glass) 20%,transparent 100%),var(--glass2)}
+.screen::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 3px,#53263711 4px);pointer-events:none}
+.screen-top{display:flex;justify-content:space-between;gap:.45rem;align-items:center;padding:clamp(10px,2vw,22px) clamp(13px,3vw,36px) 0}
+.screen-id{font-size:.68rem;line-height:1.2}
+.sparkles{font-size:1rem;line-height:1;letter-spacing:.2em;color:var(--accent)}
+.show{min-height:clamp(300px,35vw,435px)}
+.channel{padding:clamp(18px,4vw,50px) clamp(15px,4.3vw,48px) clamp(20px,3.6vw,42px);position:relative}
+.channel+.channel:not([hidden]){border-top:2px dashed var(--edge)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);align-items:center;gap:clamp(.5rem,2vw,1.75rem)}
+.eyebrow{font-size:.72rem;color:var(--accent);margin:0 0 .65rem}
+h1,h2,p,figure{margin:0}
+.title{font:900 clamp(3.1rem,8.9vw,7.4rem)/.81 var(--type);letter-spacing:-.083em;color:var(--ink)}
+.title span{display:block}
+.title .tilt{color:var(--accent);transform:rotate(-5deg);transform-origin:left bottom;text-shadow:2px 3px var(--paper);margin:.05em 0 .15em}
+.channel h2{font:900 clamp(2.4rem,5.8vw,5.5rem)/.91 var(--type);letter-spacing:-.055em;margin:.1em 0 .22em}
+.lede{font-weight:650;max-width:34ch;margin:.8rem 0 1rem}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;padding:.45rem .85rem;border:2px solid var(--ink);border-radius:.65rem;background:var(--paper);box-shadow:3px 4px var(--ink);font-weight:850;color:var(--ink);text-decoration:none;transition:transform .18s,box-shadow .18s}
+.action:hover,.action:focus-visible{transform:translateY(-2px);box-shadow:3px 6px var(--ink)}
+.action:active{transform:translate(2px,3px);box-shadow:1px 1px var(--ink)}
+.art{position:relative;align-self:center;min-width:0}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.bubble{position:absolute;right:1%;bottom:1%;font:850 clamp(.67rem,1.6vw,.95rem)/1.1 system-ui,sans-serif;color:#391d29;background:#fff1c6;padding:.46em .75em;border:2px solid #391d29;border-radius:55% 44% 47% 42%;box-shadow:2px 3px #391d29;transform:rotate(7deg);white-space:nowrap}
+.radio-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.43fr);gap:1rem;align-items:center}
+.frequency{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:.4rem;background:repeating-radial-gradient(circle,#31202d 0 2px,#44303f 3px 5px);border:3px solid #211421;color:#fff4c9;transform:rotate(9deg);box-shadow:5px 6px var(--accent);width:min(100%,190px);justify-self:center;font-weight:900;font-size:clamp(.78rem,2.5vw,1.5rem);line-height:1}
+.frequency span{display:block;border-radius:50%;padding:.63em;background:#6f2037}
+.movie{width:min(100%,610px);margin-top:1rem}
+.video-stage{width:100%;aspect-ratio:16/9;min-height:200px;background:#231720;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.video-stage iframe{width:100%;height:100%;min-height:200px;border:0}
+.play{margin:.75rem;padding:.7rem 1rem}
+.movie figcaption{margin:.6rem 0 0;font-size:.94rem}
+.rail{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.6rem;padding:clamp(6px,1vw,12px);border:2px solid var(--edge);border-radius:12px;background:var(--plate);color:var(--plate-ink);box-shadow:inset 0 1px 0 #fff5}
+.rail-label{font-size:.59rem;text-align:center}
+.dial{width:100%;aspect-ratio:1;max-width:83px;border:2px solid #281924;border-radius:50%;background:repeating-conic-gradient(#312127 0 3deg,transparent 3deg 22deg),radial-gradient(circle,var(--knob) 50%,#593e46 52%,var(--knob) 57%);box-shadow:0 4px #190f15;position:relative;display:grid;place-items:center;touch-action:manipulation}
+.dial::after{content:"";width:55%;height:23%;border:2px solid #231623;border-radius:10px;background:var(--knob);box-shadow:0 3px #281b23;transform:rotate(var(--turn,-35deg));transition:transform .38s cubic-bezier(.23,1.6,.55,1)}
+.dial:active{transform:translateY(2px)}
+.speaker{width:96%;flex:1;max-height:155px;min-height:45px;margin:.3rem 0;background:repeating-linear-gradient(0deg,#ebbb8a66 0 1px,#210f1866 1px 3px,transparent 3px 7px);border:1px solid #efbf8d49;border-radius:8px}
+.channel-badge{display:block;background:#21121c;color:#ffe5a0;padding:.15rem .45rem;border-radius:6px;font:700 .8rem ui-monospace,monospace}
+.control-desk{margin:1.65rem auto 0;padding:clamp(.7rem,2vw,1rem);background:var(--paper);border:2px solid var(--edge);box-shadow:4px 5px var(--edge);border-radius:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem}
+.control-label{display:block;color:var(--ink);font-weight:850;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.35rem}
+.channels{display:flex;flex-wrap:wrap;gap:.45rem}
+.channels a,.era button,.era select{border:2px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:8px;min-height:44px}
+.channels a{display:inline-flex;align-items:center;gap:.32rem;padding:.32rem .58rem;font-weight:800;text-decoration:none}
+.channels a span{font:750 .68rem ui-monospace,monospace}
+.channels a[aria-current="true"],.channels a:hover,.era button:hover{color:var(--plate-ink);background:var(--plate)}
+.era-row{display:flex;gap:.35rem;align-items:center}
+.era button{width:44px;flex:none;font-weight:900}
+.era button[aria-disabled="true"]{opacity:.5;cursor:default}
+.era select{max-width:100%;padding:0 .45rem}
+.site-foot{display:flex;align-items:start;justify-content:space-between;gap:1rem;padding:1.15rem 0 1.7rem;color:#2a151e}
+.site-foot small,.guide{background:#fff1c6;border:1px solid #3b2423;border-radius:10px;padding:.4rem .6rem}
+.guide summary{cursor:pointer;font-size:.85rem;font-weight:800}
+.guide p{max-width:32ch;font-size:.85rem;margin-top:.35rem}
+.guide[open] p{animation:pop .4s both}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+[data-era="40"] .speaker{background:repeating-linear-gradient(90deg,#ffae7766 0 1px,#2e0b1c88 1px 7px,#ed8d6355 8px 11px)}
+[data-era="40"] .tv{border-top:14px double #ffc177}
+[data-era="40"] .screen::after{content:"";position:absolute;pointer-events:none;inset:0;z-index:1;border-radius:inherit;background:repeating-linear-gradient(95deg,#6a173ed9 0 5px,#9a2a4caa 6px 9px,#d7546ddd 10px 12px);clip-path:polygon(0 0,100% 0,100% 100%,96% 100%,98% 55%,92% 13%,76% 7%,62% 13%,50% 14%,38% 13%,24% 7%,8% 13%,2% 55%,4% 100%,0 100%)}
+[data-era="40"] .screen-top{padding-top:clamp(30px,5vw,52px)}
+[data-era="40"] .face{box-shadow:0 0 0 2px #f9b54b,inset 0 0 0 2px #f9b54b}
+[data-era="70"] .tv::after{content:"";position:absolute;pointer-events:none;bottom:-17px;height:9px;left:7%;right:7%;background:linear-gradient(100deg, var(--edge) 0 7%,transparent 7% 93%,var(--edge) 93%);z-index:-1}
+[data-era="50"] .tv{box-shadow:inset 0 0 0 3px #f7e6b3,0 8px 0 var(--edge),0 24px 34px #31142145}
+[data-era="60"] .dial{border-radius:38%}
+[data-era="80"] .rail,[data-era="00"] .rail{border-radius:3px}
+[data-era="90"] .rail{border-radius:22px 12px 27px 12px}
+[data-era="90"] .speaker{background:radial-gradient(circle,#ffdb9488 1px,transparent 2px) 0 0/7px 7px}
+[data-era="00"] .speaker,[data-era="10"] .speaker,[data-era="now"] .speaker{background:repeating-linear-gradient(90deg,#ebf3ff55 0 1px,transparent 1px 6px);max-height:110px}
+[data-era="10"] .dial,[data-era="now"] .dial{max-width:55px}
+[data-era="30"] .rail,[data-era="2040"] .rail,[data-era="2050"] .rail{border-radius:23px 11px}
+[data-era="2040"] .speaker,[data-era="2050"] .speaker{background:repeating-linear-gradient(135deg,#c0fff877 0 1px,transparent 1px 6px)}
+.tuning .channel:not([hidden]) .eyebrow{animation:letter-in .43s both}
+.tuning .channel:not([hidden]) h1,.tuning .channel:not([hidden]) h2,.tuning .art{animation:pop .53s both}
+.tuning .bubble{animation:bubble-in .57s .12s both}
+.switching .tv{animation:settle .42s both}
+@keyframes letter-in{from{opacity:.3;letter-spacing:.22em;transform:translateY(5px)}to{opacity:1;letter-spacing:.12em;transform:translateY(0)}}
+@keyframes pop{from{opacity:.55;transform:translateY(9px) scale(.97)}60%{opacity:1;transform:translateY(-3px) scale(1.015)}to{opacity:1;transform:none}}
+@keyframes bubble-in{from{opacity:0;transform:rotate(1deg) scale(.6)}65%{opacity:1;transform:rotate(9deg) scale(1.1)}to{opacity:1;transform:rotate(7deg) scale(1)}}
+@keyframes settle{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-.23deg)}}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 22px)}.site-head{padding:.8rem 0}
+ .tv{grid-template-columns:minmax(0,1fr);gap:.46rem}.face{border-width:6px}
+ .rail{flex-direction:row;justify-content:center;min-height:52px;padding:4px 9px}.speaker{order:3;flex:1;max-width:110px;min-height:26px;margin:0}.rail-label{order:2}
+ .dial{width:44px;height:44px;flex:none}.channel-badge{order:4}.control-desk{margin-top:1.25rem}
+}
+@media(max-width:375px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:.25rem}
+ .title{font-size:clamp(2.45rem,12vw,3.05rem)}.channel{padding-inline:12px}.tv{padding:.38rem}
+ .lede{font-size:.89rem}.bubble{font-size:.57rem}.era select{font-size:.84rem}.screen-id{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Aunty Tracey</h1>
-    <p class="intro">Coming soon. But in the meantime&hellip;</p>
-    <section class="radio" aria-labelledby="radio-heading">
-      <h2 id="radio-heading">Aussie As on 3WAY FM</h2>
-      <p>Catch up on Tracey’s weekly radio show.</p>
-      <a href="https://3wayfm.org.au/programs/aussie-as/">Listen to Aussie As replays</a>
+<a class="skip" href="#channel-list">Skip to channels</a>
+<div class="wrap">
+<header class="site-head"><span class="wordmark">✦ Aunty Tracey TV</span><span class="ident"><span class="dot" aria-hidden="true"></span> On air</span></header>
+<main>
+<div class="tv" id="tv">
+ <div class="face">
+  <div class="screen">
+   <div class="screen-top"><span class="screen-id"><span class="dot" aria-hidden="true"></span><span id="screen-label">Tracey’s channel guide</span></span><span class="sparkles" aria-hidden="true">✦ ✧ ✦</span></div>
+   <div class="show">
+    <section class="channel hero" id="home" aria-labelledby="hero-title">
+     <div>
+      <p class="eyebrow">01 / Welcome</p>
+      <h1 class="title" id="hero-title"><span>Aunty</span><span class="tilt">Tracey</span></h1>
+      <p class="lede">Coming soon. But in the meantime, tune in for radio replays and a little music television.</p>
+      <a class="action" href="#radio">Tune in to Aussie As&nbsp; ↗</a>
+     </div>
+     <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+       <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#762c31" opacity=".24"/></pattern></defs>
+       <path d="M140 12l15 42 34-32-1 45 45-15-20 41 47 6-35 28 37 23-45 14 22 39-44-9 2 45-33-26-14 41-22-36-25 36-10-44-38 23 7-44-44 5 24-36-44-16 39-23-34-30 44-3-17-44 42 17 2-46 31 34z" fill="#fff3c9" stroke="#401f28" stroke-width="3" stroke-linejoin="round"/>
+       <circle cx="140" cy="137" r="88" fill="#e66d41" stroke="#401f28" stroke-width="3"/>
+       <circle cx="140" cy="137" r="86" fill="url(#dots)"/>
+       <g stroke="#401f28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M101 145c-16 1-25 11-30 23m108-28c15-4 27-15 34-31" fill="none"/>
+        <path d="M70 168c-16-3-20 9-14 15 4 5 11 4 17-1 8-1 13-5 11-11-1-4-7-4-14-3zm142-59c-12 0-13-8-4-11 0-16 7-18 11-13l1 9c12-7 16 2 10 8-1 7-8 11-18 7z" fill="#fff5d6"/>
+        <path d="M125 177v24m30-23 9 22" fill="none"/>
+        <path d="M124 198c-13-3-27 4-28 9-2 9 18 11 31 7 5-2 7-6 4-10m32-6c13-5 25-2 28 4 4 9-15 14-28 12-6-1-8-6-6-10" fill="#88314b"/>
+        <path d="M105 128v14a37 37 0 0 0 74 0v-14" fill="none"/>
+        <rect x="113" y="62" width="58" height="103" rx="28" fill="#ffd887"/>
+        <path d="M119 86h14m-17 10h14m23-10h13m-10 10h13" fill="none"/>
+        <path d="M114 145h55" stroke="#af623d" stroke-width="2.5"/>
+        <path d="M129 112q5-8 10 0m9 0q5-8 10 0" fill="none" stroke-width="3"/>
+        <path d="M133 124q10 21 20-1z" fill="#492533" stroke-width="2"/>
+        <path d="M137 132q6-6 12-1" fill="none" stroke="#fd8773" stroke-width="3"/>
+        <path d="M83 96V71l16-5v9l-16 5m106-15V48l16 5" fill="none"/>
+        <ellipse cx="78" cy="98" rx="7" ry="5" fill="#401f28"/><ellipse cx="184" cy="67" rx="7" ry="5" fill="#401f28"/>
+       </g>
+       <path d="M61 128h24m-12-12v24m123 47h17m-8-8v16" stroke="#fff3c9" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="bubble">You’re tuned in!</span>
+     </div>
     </section>
-    <figure>
-      <iframe
-        width="560"
-        height="315"
-        src="https://www.youtube-nocookie.com/embed/ZvlSg5TjhW4"
-        title="Joyride — Aunty Tracey’s Cookies (official video)"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="encrypted-media; picture-in-picture"
-        allowfullscreen></iframe>
+    <section class="channel" id="radio" aria-labelledby="radio-title">
+     <div class="radio-card">
+      <div><p class="eyebrow">02 / The radio room</p><h2 id="radio-title">Aussie As</h2><p class="lede">Catch up on Tracey’s weekly radio show on 3WAY FM 103.7.</p><a class="action" href="https://3wayfm.org.au/programs/aussie-as/">Listen to Aussie As replays&nbsp; ↗</a></div>
+      <div class="frequency" aria-hidden="true"><span>103.7<br>FM</span></div>
+     </div>
+    </section>
+    <section class="channel" id="video" aria-labelledby="video-title">
+     <p class="eyebrow">03 / Music television</p><h2 id="video-title">Aunty Tracey’s Cookies</h2><p class="lede">The official music video by Joyride.</p>
+     <figure class="movie">
+      <div class="video-stage" id="video-stage" hidden><button class="action play" type="button" id="play">▶ Load the YouTube player</button></div>
       <figcaption><a href="https://www.youtube.com/watch?v=ZvlSg5TjhW4">Watch on YouTube</a></figcaption>
-    </figure>
-  </main>
+     </figure>
+    </section>
+   </div>
+  </div>
+ </div>
+ <div class="rail" aria-label="Television controls">
+  <span class="rail-label" aria-hidden="true">Channel</span>
+  <button class="dial" id="dial" type="button" aria-label="Next channel" title="Next channel" hidden></button>
+  <div class="speaker" aria-hidden="true"></div><span class="channel-badge" id="channel-badge" aria-hidden="true">01</span>
+ </div>
+</div>
+<div class="control-desk">
+ <div><span class="control-label" id="channel-list">Channel guide</span><nav class="channels" aria-labelledby="channel-list"><a href="#home"><span aria-hidden="true">01</span> Home</a><a href="#radio"><span aria-hidden="true">02</span> Radio</a><a href="#video"><span aria-hidden="true">03</span> Video</a></nav></div>
+ <div class="era" id="era-controls" hidden><label class="control-label" for="era">Change TV era</label>
+  <div class="era-row">
+   <button type="button" id="era-back" aria-label="Previous era" title="Previous era">←</button>
+   <select id="era">
+    <option value="40">1940s · Theatre</option><option value="50">1950s · Bakelite</option><option value="60">1960s · Space age</option><option value="70" selected>1970s · Woodgrain</option><option value="80">1980s · Silver CRT</option><option value="90">1990s · Playroom</option><option value="00">2000s · Silver flat panel</option><option value="10">2010s · Flat screen</option><option value="now">Current · Minimal</option><option value="30">2030s · Iridescent</option><option value="2040">2040s · Holographic</option><option value="2050">2050s · Space lounge</option>
+   </select>
+   <button type="button" id="era-forward" aria-label="Next era" title="Next era">→</button>
+  </div>
+ </div>
+</div>
+<p class="sr" id="status" role="status" aria-atomic="true"></p>
+</main>
+<footer class="site-foot"><small>Aunty Tracey TV</small><details class="guide"><summary>How to tune in</summary><p>Choose Home, Radio or Video in the channel guide. With JavaScript on, the TV dial also cycles channels. Changing the era gives the TV a new look without changing the channel.</p></details></footer>
+</div>
+<script>
+(() => {
+ const root = document.documentElement;
+ const byId = id => document.getElementById(id);
+ const channels = [['home','Welcome'],['radio','Aussie As'],['video','Music television']];
+ const navigation = [...document.querySelectorAll('.channels a')];
+ const tv = byId('tv'), dial = byId('dial'), era = byId('era'), stage = byId('video-stage'), play = byId('play');
+ const backward = byId('era-back'), forward = byId('era-forward'), status = byId('status');
+ const eraKeys = [...era.options].map(o => o.value);
+ const key = 'aunty-tracey-tv-era';
+ let current = -1, player = null;
+ const animate = (element, cssClass) => {
+   element.classList.remove(cssClass);
+   void element.offsetWidth;
+   element.classList.add(cssClass);
+ };
+ const tune = (index, announce = false) => {
+   if (index === current) return;
+   if (player && channels[index][0] !== 'video') {
+     player.remove();
+     player = null;
+     play.hidden = false;
+   }
+   current = index;
+   channels.forEach(([id], i) => {
+     byId(id).hidden = i !== index;
+     if (i === index) navigation[i].setAttribute('aria-current','true');
+     else navigation[i].removeAttribute('aria-current');
+   });
+   const number = String(index + 1).padStart(2,'0');
+   byId('screen-label').textContent = 'CH ' + number + ' / ' + channels[index][1];
+   byId('channel-badge').textContent = number;
+   dial.style.setProperty('--turn',(-35 + index * 72) + 'deg');
+   if (announce) status.textContent = 'Channel ' + number + ': ' + channels[index][1];
+   animate(tv,'tuning');
+ };
+ const fromHash = () => channels.findIndex(([id]) => location.hash === '#' + id);
+ const navigate = index => {
+   const hash = '#' + channels[index][0];
+   if (location.hash !== hash) history.pushState(null,'',hash);
+   tune(index,true);
+ };
+ const fromHistory = () => tune(Math.max(0,fromHash()),true);
+ window.addEventListener('popstate',fromHistory);
+ window.addEventListener('hashchange',() => { if (fromHash() >= 0 || !location.hash) fromHistory(); });
+ document.querySelectorAll('main a[href^="#"]').forEach(link => {
+   const index = channels.findIndex(([id]) => link.hash === '#' + id);
+   if (index < 0) return;
+   link.addEventListener('click',event => {
+     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+     event.preventDefault();
+     navigate(index);
+     if (!link.closest('nav')) {
+       const heading = byId(channels[index][0]).querySelector('h1,h2');
+       heading.tabIndex = -1;
+       heading.focus({preventScroll:true});
+     }
+     if (link.closest('nav') && (innerWidth <= 680 || tv.getBoundingClientRect().bottom < innerHeight * .45)) {
+       tv.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+     }
+   });
+ });
+ dial.addEventListener('click',() => navigate((current + 1) % channels.length));
+ const setEra = (value, remember = false) => {
+   if (!eraKeys.includes(value)) value = '70';
+   root.dataset.era = era.value = value;
+   const index = eraKeys.indexOf(value);
+   backward.setAttribute('aria-disabled',String(index === 0));
+   forward.setAttribute('aria-disabled',String(index === eraKeys.length - 1));
+   if (remember) {
+     try { localStorage.setItem(key,value); } catch {}
+     status.textContent = 'TV era: ' + era.selectedOptions[0].textContent;
+     animate(root,'switching');
+   }
+ };
+ const step = amount => {
+   const next = eraKeys[era.selectedIndex + amount];
+   if (next !== undefined) setEra(next,true);
+ };
+ era.addEventListener('change',() => setEra(era.value,true));
+ backward.addEventListener('click',() => step(-1));
+ forward.addEventListener('click',() => step(1));
+ play.addEventListener('click',() => {
+   player = document.createElement('iframe');
+   player.src = 'https://www.youtube-nocookie.com/embed/ZvlSg5TjhW4';
+   player.title = 'Joyride: Aunty Tracey’s Cookies (official video)';
+   player.referrerPolicy = 'strict-origin-when-cross-origin';
+   player.allow = 'encrypted-media; picture-in-picture';
+   player.allowFullscreen = true;
+   stage.append(player);
+   player.focus({preventScroll:true});
+   play.hidden = true;
+ });
+ let saved;
+ try { saved = localStorage.getItem(key); } catch {}
+ setEra(saved);
+ tune(Math.max(0,fromHash()));
+ dial.hidden = byId('era-controls').hidden = stage.hidden = false;
+})();
+</script>
 </body>
 </html>
