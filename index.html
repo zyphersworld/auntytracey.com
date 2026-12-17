@@ -31,18 +31,18 @@
  --wall:#6a3a1f;--wall-art:repeating-linear-gradient(90deg,#00000022 0 2px,transparent 2px 46px),linear-gradient(90deg,#7a4524,#5b2f18 50%,#7a4524);
  --floor:linear-gradient(#9a5a22,#6b3914);--night:#1c0f0c;
  --mask:repeating-linear-gradient(180deg,transparent 0 2px,#0000002e 2px 3px),radial-gradient(circle at 50% 50%,transparent 40%,#00000038 72%) 0 0/3px 3px;
- --tint:none;--sheen:radial-gradient(ellipse 70% 55% at 28% 12%,#ffffff40,transparent 62%),radial-gradient(ellipse 120% 95% at 50% 50%,transparent 58%,#0000005c 100%);
+ --sheen:radial-gradient(ellipse 70% 55% at 28% 12%,#ffffff40,transparent 62%),radial-gradient(ellipse 120% 95% at 50% 50%,transparent 58%,#0000005c 100%);
  --bulge:inset 0 0 0 1px #0007,inset 0 0 26px #0006,inset 0 0 90px #0003;--hum:none;--bw:none;--holo:none
 }
 :root[data-era="40"]{--room:#542135;--ink:#321c21;--accent:#93253a;--paper:#fff0ce;--case:#972d44;--case2:#3c122c;--rim:#58203c;--glass:#ffdc9d;--glass2:#d78c5f;--edge:#3a1528;--knob:#ffd186;--radius:80px 80px 20px 20px;--screen:70px 70px 12px 12px;--line:8px;--wood:repeating-linear-gradient(90deg,#260b2c65 0 8px,transparent 15px 32px,#f9755433 42px 48px);
  --wall:#3c2430;--wall-art:radial-gradient(circle at 50% 40%,#c9a46a22 0 6px,transparent 7px) 0 0/44px 44px,linear-gradient(#4a2b37,#2e1a24);--floor:linear-gradient(#5a3420,#38200f);
- --bw:grayscale(1) contrast(1.12) brightness(1.02);--tint:linear-gradient(#ffe9c9,#ffe9c9);--hum:block;--mask:repeating-linear-gradient(180deg,transparent 0 2px,#00000040 2px 4px)}
+ --bw:grayscale(1) sepia(.3) contrast(1.12);--hum:block;--mask:repeating-linear-gradient(180deg,transparent 0 2px,#00000040 2px 4px)}
 :root[data-era="50"]{--ink:#2b1d20;--accent:#6e2e3d;--case:#f0af9e;--case2:#8d454c;--rim:#453333;--glass:#f8ebc8;--glass2:#e8d5a7;--edge:#593d41;--knob:#fff4d8;--radius:63px;--screen:44px;--line:5px;--wood:linear-gradient(135deg,#fff7,transparent 38%);
  --wall:#9fc8b0;--wall-art:repeating-linear-gradient(90deg,#ffffff30 0 14px,transparent 14px 40px),linear-gradient(#b3d6bb,#8fb9a0);--floor:conic-gradient(#e9e1cf 25%,#2f3a44 0 50%,#e9e1cf 0 75%,#2f3a44 0) 0 0/36px 36px;
- --bw:grayscale(1) contrast(1.1);--tint:linear-gradient(#e2ebff,#e2ebff);--hum:block}
+ --bw:grayscale(1) sepia(.2) hue-rotate(185deg) contrast(1.1);--hum:block}
 :root[data-era="60"]{--accent:#22503d;--case:#98a86a;--case2:#425147;--rim:#30362d;--glass:#f7ebb0;--glass2:#b4c68a;--edge:#354235;--knob:#e9dfb7;--radius:31px 31px 57px 57px;--screen:36px 28px 36px 28px;--wood:linear-gradient(160deg,#fff5,transparent 45%);
  --wall:#d9c27a;--wall-art:radial-gradient(circle at 50% 50%,#e07b2a33 0 18px,transparent 19px) 0 0/64px 64px,linear-gradient(#e6d08a,#c9ae5e);--floor:linear-gradient(#6d7a3f,#4b5628);
- --bw:grayscale(1) contrast(1.06);--tint:linear-gradient(#eef1ff,#eef1ff);--hum:block}
+ --bw:grayscale(1) sepia(.12) hue-rotate(190deg) contrast(1.06);--hum:block}
 :root[data-era="80"]{--accent:#71245c;--case:#afafb9;--case2:#4d4a5b;--rim:#23212e;--glass:#ece0f4;--glass2:#c6b5e2;--edge:#272231;--knob:#faf4fb;--radius:9px;--screen:13px;--line:5px;--wood:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 4px);--type:system-ui,sans-serif;
  --wall:#a85a3c;--wall-art:repeating-linear-gradient(0deg,#00000030 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#00000024 0 2px,transparent 2px 48px),linear-gradient(#b4664a,#8d4630);--floor:linear-gradient(#8b8f96,#5e626a)}
 :root[data-era="90"]{--accent:#702765;--case:#8468ad;--case2:#4d356e;--rim:#271732;--glass:#fbe0f2;--glass2:#dfb5de;--edge:#362445;--knob:#e8b671;--radius:33px 23px 42px 23px;--screen:24px;--wood:radial-gradient(circle,#ffe8ee55 2px,transparent 3px) 0 0/20px 20px;--type:system-ui,sans-serif;
@@ -137,7 +137,7 @@ h1,h2,p,figure{margin:0}
 
 /* the glass: each era's screen technology, drawn over the picture */
 .glass{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;overflow:hidden}
-.glass::before{content:"";position:absolute;inset:0;background:var(--mask),var(--tint);mix-blend-mode:multiply;opacity:.75}
+.glass::before{content:"";position:absolute;inset:0;background:var(--mask);opacity:.75}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sheen);box-shadow:var(--bulge)}
 .hum{display:var(--hum);position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(transparent,#ffffff1c 45%,#00000012 60%,transparent);animation:hum 8s linear infinite}
 @keyframes hum{from{transform:translateY(-100%)}to{transform:translateY(460%)}}
