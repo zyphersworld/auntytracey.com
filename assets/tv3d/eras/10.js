@@ -21,7 +21,7 @@ export default {
 vec2 mapTV(vec3 p){
   float T = S.y + 0.016, B = -S.y - 0.032;
   float bound = sdBox(p - vec3(0.0, -0.008, -0.03), vec3(S.x + 0.02, S.y + 0.03, 0.032));
-  if (bound > 0.03) return vec2(bound, 0.0);
+  if (bound > 0.12) return vec2(bound, 0.0);
   float body = sdRBox(p - vec3(0.0, (T + B)*0.5, -0.03), vec3(S.x + 0.016, (T - B)*0.5, 0.025), 0.004);
   body = max(body, -extrude(p.z - 0.0, sdRRect(p.xy, S, uSR), 0.003));
   vec2 res = vec2(body, 1.0);

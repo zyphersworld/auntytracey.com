@@ -21,7 +21,7 @@ export default {
 vec2 mapTV(vec3 p){
   float L = -S.x - 0.07, R = S.x + 0.07, T = S.y + 0.07, B = -S.y - 0.15;
   float bound = sdBox(p - vec3(0.0, (T + uFloor)*0.5, -0.22), vec3(R + 0.12, (T - uFloor)*0.5 + 0.05, 0.4));
-  if (bound > 0.04) return vec2(bound, 0.0);
+  if (bound > 0.12) return vec2(bound, 0.0);
   // TV unit with a glass door and the console's spot on top shelf
   float uh = (B - uFloor)*0.5;
   vec3 up = p - vec3(0.0, uFloor + uh, -0.2);

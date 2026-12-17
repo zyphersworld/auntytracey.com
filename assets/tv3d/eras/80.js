@@ -47,7 +47,7 @@ vec2 mapTV(vec3 p){
   float cw = (R - L)*0.5 + 0.05, cx = (L + R)*0.5;
   vec3 cp = p - vec3(cx, (B + uFloor)*0.5, -0.2);
   float bound = sdBox(p - vec3(cx, (T + uFloor)*0.5, -0.2), vec3(cw + 0.05, (T - uFloor)*0.5 + 0.05, 0.36));
-  if (bound > 0.04) return vec2(bound, 0.0);
+  if (bound > 0.12) return vec2(bound, 0.0);
   float ch = (B - uFloor)*0.5;
   float cab = sdRBox(cp, vec3(cw, ch, 0.27), 0.01);
   float shelf = sdBox(cp - vec3(0.0, ch*0.38, 0.27), vec3(cw - 0.03, ch*0.42, 0.14));

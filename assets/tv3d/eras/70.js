@@ -23,7 +23,7 @@ vec2 mapTV(vec3 p){
   vec3 c = vec3((L + R)*0.5, (T + B)*0.5, -0.215);
   vec3 hb = vec3((R - L)*0.5, (T - B)*0.5, 0.235);
   float bound = sdBox(p - vec3(c.x, (T + uFloor)*0.5 + 0.05, c.z + 0.04), vec3(hb.x + 0.06, (T - uFloor)*0.5 + 0.12, hb.z + 0.1));
-  if (bound > 0.04) return vec2(bound, 0.0);
+  if (bound > 0.12) return vec2(bound, 0.0);
   float cab = sdRBox(p - c, hb, 0.035);
   float hole = sdRRect(p.xy, S + 0.032, uSR + 0.028);
   cab = max(cab, -extrude(p.z - 0.05, hole, 0.05));

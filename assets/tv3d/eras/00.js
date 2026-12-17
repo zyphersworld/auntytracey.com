@@ -22,7 +22,7 @@ export default {
 vec2 mapTV(vec3 p){
   float L = -S.x - 0.13, R = S.x + 0.13, T = S.y + 0.05, B = -S.y - 0.07;
   float bound = sdBox(p - vec3(0.0, (T + uFloor)*0.5, -0.2), vec3(R + 0.1, (T - uFloor)*0.5 + 0.05, 0.35));
-  if (bound > 0.04) return vec2(bound, 0.0);
+  if (bound > 0.12) return vec2(bound, 0.0);
   // the panel: glossy black bezel inside a brushed silver frame
   float panelD = sdRBox(p - vec3(0.0, (T + B)*0.5, -0.05), vec3(S.x + 0.04, (T - B)*0.5, 0.05), 0.012);
   float hole = sdRRect(p.xy, S, uSR);
