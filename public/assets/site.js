@@ -16,7 +16,18 @@ function melbNow() {
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
   return { day, mins: +p.hour * 60 + +p.minute };
 }
+// Summer break: no show on 23 or 30 December. Back Wednesday 6 January 2027, 10am Melbourne
+// (that is 23:00 UTC on 5 January, during daylight saving). The notice hides itself from then on.
+const BACK = Date.UTC(2027, 0, 5, 23, 0);
+const notice = $('#break');
 function tick() {
+  const left = Math.ceil((BACK - Date.now()) / 60000);
+  if (notice) notice.hidden = left <= 0;
+  if (left > 0) {
+    const d = Math.floor(left / 1440), h = Math.floor(left % 1440 / 60), m = left % 60;
+    count.innerHTML = `Back on air in <b>${d}</b>days <b>${h}</b>hrs <b>${m}</b>mins`;
+    return;
+  }
   const { day, mins } = melbNow();
   const start = 600, end = 740; // 10:00 to about 12:20
   if (day === 3 && mins >= start && mins < end) { count.innerHTML = '<span class="dot" style="background:var(--pink)"></span> Aunty is on air right now. <a href="https://3wayfm.org.au/programs/aussie-as/">Tune in</a>'; return; }
