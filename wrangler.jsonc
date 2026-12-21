@@ -3,6 +3,7 @@
   // Workers Builds runs `wrangler deploy` on main and `wrangler preview` on other branches.
   "name": "auntytracey-com",
   "compatibility_date": "2026-12-01",
+  "previews": {},
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
