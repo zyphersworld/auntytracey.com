@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aunty Tracey · Aussie As on 3WAY FM 103.7</title>
+<meta name="description" content="Aunty Tracey hosts Aussie As, Wednesdays at 10am on 3WAY FM 103.7. Catch the show live, play the replays and watch the Cookies video.">
+<meta name="theme-color" content="#1B1035">
+<meta property="og:title" content="Aunty Tracey · Aussie As on 3WAY FM 103.7">
+<meta property="og:description" content="Wednesdays at 10am on 3WAY FM 103.7. Turn it up, Aunty's on.">
+<meta property="og:image" content="https://auntytracey.com/assets/img/tracey-900.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--cream:#FFF6E5;--yellow:#FFD23F;--pink:#FF3D7F;--ink:#1B1035;--sky:#5BC0FF;--accent:var(--pink);--tile:var(--sky);--chip:var(--yellow)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s}
+h1,h2,h3,.brand{font-family:"Bricolage",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;z-index:9}
+.skip:focus{left:12px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:3px solid var(--ink);border-radius:999px;font:700 16px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;background:#fff;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.yellow{background:var(--yellow)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:3px solid transparent;transition:border-color .2s,background .3s}
+header.scrolled{border-color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;white-space:nowrap}
+.brand i{width:38px;height:38px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--pink),0 0 0 6px #fff}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--pink)}
+.menu{display:none;background:none;border:3px solid var(--ink);border-radius:12px;width:48px;height:44px;cursor:pointer;color:var(--ink)}
+.menu svg{width:24px;height:24px}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;display:inline-block}
+.live .dot{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 0 72px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--chip);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+h1{font-size:clamp(52px,8.4vw,104px);line-height:.92;font-weight:800;margin:28px 0 22px}
+h1 em{font-style:normal;color:var(--accent);transition:color .3s}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.count{margin-top:26px;font-weight:600;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.count b{font-family:"Bricolage";font-size:20px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 8px}
+.tile{position:relative;transform:rotate(3deg);background:var(--tile);border:4px solid var(--ink);border-radius:32px;box-shadow:12px 12px 0 var(--ink);padding:18px;transition:background .3s,transform .4s}
+.tile:hover{transform:rotate(1deg) scale(1.01)}
+.tile img{border-radius:20px;border:3px solid var(--ink);width:100%;height:auto;aspect-ratio:1152/1658;object-fit:cover;background:#5a1a6e}
+.onair{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%) rotate(-3deg);background:var(--ink);color:var(--yellow);border-radius:999px;padding:10px 22px;font:800 15px/1 "Bricolage";letter-spacing:.14em;display:flex;align-items:center;gap:10px;white-space:nowrap;border:3px solid var(--yellow)}
+.onair .dot{background:var(--pink)}
+.sticker{position:absolute;top:-18px;left:-18px;transform:rotate(-10deg);background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font:800 14px/1.1 "Bricolage";box-shadow:3px 3px 0 var(--ink);max-width:150px;text-align:center}
+/* eras */
+.eras{background:var(--ink);color:#fff;padding:22px 0}
+.eras .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.eras h2{font-size:18px;color:var(--yellow);margin-right:8px}
+.eras button{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font:700 14px/1 "DM Sans";cursor:pointer;background:#fff;color:var(--ink);transition:transform .15s}
+.eras button:hover{transform:translateY(-2px)}
+.eras button[aria-pressed="true"]{outline:3px solid #fff;outline-offset:2px}
+.eras button:nth-child(4n+2){background:var(--yellow)}.eras button:nth-child(4n+4){background:var(--sky)}.eras button:nth-child(5n+1){background:var(--pink);color:#fff}
+.quip{width:100%;color:#e9e2ff;font-size:15px;min-height:1.5em}
+/* replays */
+.sect{padding:80px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+h2.big{font-size:clamp(36px,5vw,56px);line-height:1}
+.head a{color:var(--pink);font-weight:700;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.card:hover{transform:translateY(-4px) rotate(-.5deg)}
+.tag{align-self:flex-start;padding:4px 12px;border-radius:999px;font:800 12px/1.4 "DM Sans";letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink)}
+.card h3{font-size:24px}
+.card p{font-size:15.5px;flex:1}
+.card .btn{align-self:flex-start}
+.player{margin-top:32px}
+.player[hidden]{display:none}
+.player iframe{display:block;width:100%;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);background:var(--ink)}
+.player .close{margin-top:14px}
+/* request */
+.req{background:var(--pink);color:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);padding:clamp(28px,5vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.req h2{font-size:clamp(30px,4vw,46px);line-height:1.05}
+.req p{margin-top:8px;font-size:17px;opacity:.95}
+footer{background:var(--ink);color:#fff;margin-top:80px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:30px 0;font-size:14px}
+footer .brand{font-size:20px}
+footer a{color:var(--yellow)}
+/* era themes */
+[data-era="1940s"]{--cream:#F3EAD8;--accent:#8A5A2B;--tile:#C8B48E;--chip:#E9D7A8}
+[data-era="1950s"]{--cream:#F2FBF6;--accent:#E0567A;--tile:#9EE2C7;--chip:#FFD9E2}
+[data-era="1960s"]{--cream:#FFF4E0;--accent:#FF7A1A;--tile:#FFB347;--chip:#9EDCF2}
+[data-era="1970s"]{--cream:#FBEBD0;--accent:#C2571A;--tile:#E8A33D;--chip:#C9D36A}
+[data-era="1980s"]{--cream:#F4EEFF;--accent:#FF2FA0;--tile:#7B5CFF;--chip:#30E3E3}
+[data-era="1990s"]{--cream:#F0FFF4;--accent:#7A2EFF;--tile:#42E07A;--chip:#FFE14D}
+[data-era="2000s"]{--cream:#EEF4FB;--accent:#0A84FF;--tile:#C9D4E3;--chip:#B3F0FF}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:28px}
+ .tile{max-width:440px;margin:10px auto 30px}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ nav{position:absolute;top:100%;left:0;right:0;background:var(--cream);border-bottom:3px solid var(--ink);display:none}
+ nav.open{display:block}
+ nav ul{flex-direction:column;gap:0;padding:8px 20px 16px}
+ nav li a{display:block;padding:14px 4px;font-size:18px;border-bottom:2px dashed rgba(27,16,53,.2)}
+ .menu{display:grid;place-items:center}
+ .bar .btn.live{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.tile{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the show</a>
+<header id="top"><div class="w bar">
+ <a class="brand" href="#main"><i aria-hidden="true"></i>Aunty Tracey</a>
+ <nav id="nav" aria-label="Main"><ul><li><a href="#main">Listen</a></li><li><a href="#replays">Replays</a></li><li><a href="#eras">The Eras</a></li><li><a href="#requests">Requests</a></li></ul></nav>
+ <a class="btn pink sm live" href="https://3wayfm.org.au/programs/aussie-as/"><span class="dot" aria-hidden="true"></span>Listen on 3WAY FM</a>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+ <section class="w hero" aria-labelledby="hero-title">
+  <div>
+   <span class="chip">Aussie As · Wednesdays 10am on 3WAY FM 103.7</span>
+   <h1 id="hero-title">Turn it up.<br><em>Aunty's</em> on.</h1>
+   <p class="lede">Songs from every era, stories between them, and a host who never takes herself too seriously. Catch the show live or press play on any replay.</p>
+   <div class="ctas"><a class="btn dark" href="https://3wayfm.org.au/programs/aussie-as/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Listen live</a><a class="btn" href="#replays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>Browse replays</a></div>
+   <p class="count" id="count" aria-live="polite">Every Wednesday at 10am, Melbourne time.</p>
+  </div>
+  <figure class="tile" style="margin:0">
+   <span class="sticker">Best viewed from the good chair</span>
+   <picture><source type="image/webp" srcset="assets/img/tracey-560.webp 560w, assets/img/tracey-900.webp 900w" sizes="(max-width:900px) 90vw, 520px"><img src="assets/img/tracey-560.jpg" srcset="assets/img/tracey-560.jpg 560w, assets/img/tracey-900.jpg 900w" sizes="(max-width:900px) 90vw, 520px" width="560" height="806" alt="Cartoon poster of Aunty Tracey laughing into a chrome ON AIR microphone, in a rainbow hoodie and rainbow socks, under an outback sunset."></picture>
+   <figcaption class="onair"><span class="dot" aria-hidden="true"></span>ON AIR</figcaption>
+  </figure>
+ </section>
+ <section class="eras" id="eras" aria-labelledby="eras-title"><div class="w">
+  <h2 id="eras-title">Pick an era</h2>
+  <button type="button" data-era="1940s" aria-pressed="false">1940s</button><button type="button" data-era="1950s" aria-pressed="false">1950s</button><button type="button" data-era="1960s" aria-pressed="false">1960s</button><button type="button" data-era="1970s" aria-pressed="false">1970s</button><button type="button" data-era="1980s" aria-pressed="false">1980s</button><button type="button" data-era="1990s" aria-pressed="false">1990s</button><button type="button" data-era="2000s" aria-pressed="false">2000s</button><button type="button" data-era="" aria-pressed="true">Today</button>
+  <p class="quip" id="quip" aria-live="polite">Every era gets a spin on Aussie As. Pick one and the page dresses for it.</p>
+ </div></section>
+ <section class="w sect" id="replays" aria-labelledby="replays-title">
+  <div class="head"><h2 class="big" id="replays-title">Missed a show?</h2><a href="https://3wayfm.org.au/programs/aussie-as/">All replays on 3WAY FM →</a></div>
+  <div class="cards">
+   <article class="card"><span class="tag" style="background:var(--pink);color:#fff">Latest</span><h3>This week's show</h3><p>The newest episode, straight from the studio. Pop the kettle on, it runs a good two hours.</p><button class="btn yellow sm" type="button" data-play="radio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
+   <article class="card"><span class="tag" style="background:var(--sky)">Era special</span><h3>Aunty Tracey's Cookies</h3><p>The official music video by Joyride. Warning: may cause snacking.</p><button class="btn yellow sm" type="button" data-play="video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
+   <article class="card"><span class="tag" style="background:var(--ink);color:#fff">Requests</span><h3>You picked these</h3><p>Listener requests, dedications and a few surprises. Every episode has a few in it somewhere.</p><button class="btn yellow sm" type="button" data-play="radio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
+  </div>
+  <div class="player" id="player" hidden></div>
+  <noscript><p style="margin-top:20px">Players need JavaScript. Listen on <a href="https://3wayfm.org.au/programs/aussie-as/">3WAY FM</a> or watch <a href="https://www.youtube.com/watch?v=ZvlSg5TjhW4">Aunty Tracey's Cookies on YouTube</a>.</p></noscript>
+ </section>
+ <section class="w" id="requests" aria-labelledby="req-title">
+  <div class="req"><div><h2 id="req-title">Got a song in your head?</h2><p>Send Aunty a request or a dedication for the next show.</p></div><a class="btn yellow" href="https://3wayfm.org.au/programs/aussie-as/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Make a request</a></div>
+ </section>
+</main>
+<footer><div class="w"><span class="brand">Aunty Tracey</span><span>Best viewed from the good chair · <a href="https://3wayfm.org.au/programs/aussie-as/">3WAY FM 103.7</a></span></div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
