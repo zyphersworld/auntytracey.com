@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aunty Tracey · Aussie As on 3WAY FM 103.7</title>
-<meta name="description" content="Aunty Tracey hosts Aussie As, Wednesdays at 10am on 3WAY FM 103.7. Catch the show live, play the replays and watch the Cookies video.">
+<title>Aussie As with Aunty Tracey · Wednesdays 10am on 3WAY FM 103.7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF3D7F'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23FFD23F'%3EAA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Aussie As with Aunty Tracey, Wednesdays at 10am on 3WAY FM 103.7. Catch the show live, play the replays and watch the Cookies video.">
 <meta name="theme-color" content="#1B1035">
-<meta property="og:title" content="Aunty Tracey · Aussie As on 3WAY FM 103.7">
+<meta property="og:title" content="Aussie As with Aunty Tracey · 3WAY FM 103.7">
 <meta property="og:description" content="Wednesdays at 10am on 3WAY FM 103.7. Turn it up, Aunty's on.">
 <meta property="og:image" content="https://auntytracey.com/assets/img/tracey-900.jpg">
 <meta property="og:type" content="website">
@@ -39,7 +40,9 @@ header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:3px
 header.scrolled{border-color:var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;white-space:nowrap}
-.brand i{width:38px;height:38px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);display:grid;place-items:center}
+.brand small{display:block;font:600 12px/1.1 "DM Sans",sans-serif;letter-spacing:.02em;color:var(--pink)}
+.brand b{display:block;line-height:1}
+.brand i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);display:grid;place-items:center}
 .brand i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--pink),0 0 0 6px #fff}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
 nav a{text-decoration:none}
@@ -52,8 +55,11 @@ nav a:hover{color:var(--pink)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 0 72px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--chip);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
-h1{font-size:clamp(52px,8.4vw,104px);line-height:.92;font-weight:800;margin:28px 0 22px}
-h1 em{font-style:normal;color:var(--accent);transition:color .3s}
+h1{font-size:clamp(64px,10.5vw,136px);line-height:.86;font-weight:800;margin:26px 0 18px;text-shadow:5px 5px 0 var(--yellow),8px 8px 0 var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.host{display:inline-block;font:800 clamp(15px,1.4vw,18px)/1 "Bricolage";letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;transform:rotate(-2deg);margin-bottom:6px}
+.tagline{font:800 clamp(26px,3vw,38px)/1.05 "Bricolage";letter-spacing:-.02em;margin:18px 0 14px}
+.tagline em{font-style:normal;color:var(--pink)}
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:36ch}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .count{margin-top:26px;font-weight:600;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
@@ -101,7 +107,7 @@ footer a{color:var(--yellow)}
 <body>
 <a class="skip" href="#main">Skip to the show</a>
 <header id="top"><div class="w bar">
- <a class="brand" href="#main"><i aria-hidden="true"></i>Aunty Tracey</a>
+ <a class="brand" href="#main"><i aria-hidden="true"></i><span><b>Aussie As</b><small>with Aunty Tracey</small></span></a>
  <nav id="nav" aria-label="Main"><ul><li><a href="#main">Listen</a></li><li><a href="#replays">Replays</a></li></ul></nav>
  <a class="btn pink sm live" href="https://3wayfm.org.au/programs/aussie-as/"><span class="dot" aria-hidden="true"></span>Listen on 3WAY FM</a>
  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -109,29 +115,31 @@ footer a{color:var(--yellow)}
 <main id="main">
  <section class="w hero" aria-labelledby="hero-title">
   <div>
-   <span class="chip">Aussie As · Wednesdays 10am on 3WAY FM 103.7</span>
-   <h1 id="hero-title">Turn it up.<br><em>Aunty's</em> on.</h1>
+   <span class="chip">Wednesdays 10am · 3WAY FM 103.7</span>
+   <h1 id="hero-title">Aussie <em>As</em></h1>
+   <span class="host">with Aunty Tracey</span>
+   <p class="tagline">Turn it up. <em>Aunty's</em> on.</p>
    <p class="lede">Songs from every era, stories between them, and a host who never takes herself too seriously. Catch the show live or press play on any replay.</p>
-   <div class="ctas"><a class="btn dark" href="https://3wayfm.org.au/programs/aussie-as/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Listen live</a><a class="btn" href="#replays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>Browse replays</a></div>
+   <div class="ctas"><a class="btn dark" href="https://3wayfm.org.au/programs/aussie-as/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Listen to Aussie As live</a><a class="btn" href="#replays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>Browse replays</a></div>
    <p class="count" id="count" aria-live="polite">Every Wednesday at 10am, Melbourne time.</p>
   </div>
   <figure class="tile" style="margin:0">
    <span class="sticker">Best viewed from the good chair</span>
    <picture><source type="image/webp" srcset="assets/img/tracey-560.webp 560w, assets/img/tracey-900.webp 900w" sizes="(max-width:900px) 90vw, 520px"><img src="assets/img/tracey-560.jpg" srcset="assets/img/tracey-560.jpg 560w, assets/img/tracey-900.jpg 900w" sizes="(max-width:900px) 90vw, 520px" width="560" height="806" alt="Cartoon poster of Aunty Tracey laughing into a chrome ON AIR microphone, in a rainbow hoodie and rainbow socks, under an outback sunset."></picture>
-   <figcaption class="onair"><span class="dot" aria-hidden="true"></span>ON AIR</figcaption>
+   <figcaption class="onair"><span class="dot" aria-hidden="true"></span>AUSSIE AS · ON AIR</figcaption>
   </figure>
  </section>
  <section class="w sect" id="replays" aria-labelledby="replays-title">
-  <div class="head"><h2 class="big" id="replays-title">Missed a show?</h2><a href="https://3wayfm.org.au/programs/aussie-as/">All replays on 3WAY FM →</a></div>
+  <div class="head"><h2 class="big" id="replays-title">Missed Aussie As?</h2><a href="https://3wayfm.org.au/programs/aussie-as/">Every Aussie As replay on 3WAY FM →</a></div>
   <div class="cards">
-   <article class="card"><span class="tag" style="background:var(--pink);color:#fff">Latest</span><h3>This week's show</h3><p>The newest episode, straight from the studio. Pop the kettle on, it runs a good two hours.</p><button class="btn yellow sm" type="button" data-play="radio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
+   <article class="card"><span class="tag" style="background:var(--pink);color:#fff">Latest</span><h3>This week's Aussie As</h3><p>The newest episode, straight from the studio. Pop the kettle on, it runs a good two hours.</p><button class="btn yellow sm" type="button" data-play="radio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
    <article class="card"><span class="tag" style="background:var(--sky)">Music video</span><h3>Aunty Tracey's Cookies</h3><p>The official music video by Joyride. Warning: may cause snacking.</p><button class="btn yellow sm" type="button" data-play="video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play</button></article>
   </div>
   <div class="player" id="player" hidden></div>
   <noscript><p style="margin-top:20px">Players need JavaScript. Listen on <a href="https://3wayfm.org.au/programs/aussie-as/">3WAY FM</a> or watch <a href="https://www.youtube.com/watch?v=ZvlSg5TjhW4">Aunty Tracey's Cookies on YouTube</a>.</p></noscript>
  </section>
 </main>
-<footer><div class="w"><span class="brand">Aunty Tracey</span><span>Best viewed from the good chair · <a href="https://3wayfm.org.au/programs/aussie-as/">3WAY FM 103.7</a></span></div></footer>
+<footer><div class="w"><span class="brand"><span><b>Aussie As</b><small style="color:var(--yellow)">with Aunty Tracey</small></span></span><span>Best viewed from the good chair · <a href="https://3wayfm.org.au/programs/aussie-as/">3WAY FM 103.7</a></span></div></footer>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
