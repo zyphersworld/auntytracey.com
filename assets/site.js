@@ -1,216 +1,69 @@
-// Aunty Tracey TV: channels, eras, the dial, and the 3D room.
-// Everything here is an enhancement: with no JavaScript the page shows
-// all three channels stacked in a flat TV, and every link still works.
+// Aunty Tracey: menu, era themes, show countdown, players that load on press.
+const $ = (s, r = document) => r.querySelector(s);
+const header = $('header'), nav = $('#nav'), menu = $('.menu');
+menu.hidden = false;
+menu.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded', open);
+});
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-const root = document.documentElement;
-const $ = id => document.getElementById(id);
-const ERA_KEY = 'aunty-tracey-tv-era', VIEW_KEY = 'aunty-tracey-tv-view';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-
-const channels = [...document.querySelectorAll('.show > .channel')];
-const ids = channels.map(c => c.id);
-const labels = { home: 'Tracey’s channel guide', radio: 'Radio replay', video: 'Music television' };
-const names = { home: 'Home', radio: 'Radio', video: 'Video' };
-const notes = {
-  '40': 'Front room, 1940s. Australia won’t get television until 1956, but Aunty’s always been early.',
-  '50': 'Lounge, 1956. The telly’s arrived and the whole street has come over. Somebody bring a plate.',
-  '60': 'Lounge, 1960s. The rabbit ears need a quarter turn and someone has to stand there holding them.',
-  '70': 'Lounge, 1970s. Colour arrived in March 1975 and Nan turned it straight up to orange.',
-  '80': 'Rumpus room, 1980s. The video’s been flashing 12:00 since Christmas.',
-  '90': 'Playroom, 1990s. Don’t sit so close, you’ll get square eyes.',
-  '00': 'Lounge, 2000s. The plasma weighs more than the ute and runs nearly as hot.',
-  '10': 'Living area, 2010s. Mounted by three blokes, one stud finder and a lot of opinions.',
-  'now': 'Living room, today. The remote is down the side of the couch. It’s always down the side of the couch.',
-  '30': 'Lounge, 2030s. The screen shimmers like a galah at sunset.',
-  '2040': 'Lounge, 2040s. A hologram in the lounge and still nothing on.',
-  '2050': 'Lounge, 2050s, low orbit. Reception’s ripper up here.',
+// Eras: the page dresses for the decade.
+const quips = {
+  '1940s': 'The 1940s: wireless on the sideboard, Nan shushing everyone for the news.',
+  '1950s': 'The 1950s: Brylcreem, milk bars and a jukebox that only took threepence.',
+  '1960s': 'The 1960s: everyone at the beach, the Holden packed to the roof.',
+  '1970s': 'The 1970s: colour telly, a brown couch and Countdown on Sunday.',
+  '1980s': 'The 1980s: big hair, bigger shoulder pads, the Walkman on repeat.',
+  '1990s': 'The 1990s: mixtapes off the radio, DJ talking over the intro every time.',
+  '2000s': 'The 2000s: burnt CDs in the Commodore, Rage on a Saturday morning.',
+  '': 'Every era gets a spin on Aussie As. Pick one and the page dresses for it.'
 };
+const btns = document.querySelectorAll('.eras button');
+const setEra = era => {
+  if (era) document.documentElement.dataset.era = era; else delete document.documentElement.dataset.era;
+  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.era === era));
+  $('#quip').textContent = quips[era];
+  try { localStorage.setItem('aunty-era', era); } catch {}
+};
+btns.forEach(b => b.addEventListener('click', () => setEra(b.dataset.era)));
+try { const saved = localStorage.getItem('aunty-era'); if (saved && quips[saved]) setEra(saved); } catch {}
 
-const select = $('era'), back = $('era-back'), fwd = $('era-forward');
-const dial = $('dial'), badge = $('channel-badge'), status = $('status');
-const note = $('room-note'), viewBtn = $('view'), ident = $('ident');
-const eras = [...select.options].map(o => o.value);
-let current = ids.indexOf(location.hash.slice(1));
-if (current < 0) current = 0;
-
-function save(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
-
-/* ---------- channels ---------- */
-function show(i, { announce = true, focus = false, burst = true } = {}) {
-  current = (i + ids.length) % ids.length;
-  const id = ids[current];
-  channels.forEach((c, n) => {
-    const off = n !== current;
-    c.classList.toggle('off', off);
-    c.inert = off;
-    if (off) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
-  });
-  document.querySelectorAll('.channels a').forEach(a => {
-    if (a.hash === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-  });
-  $('screen-label').textContent = labels[id];
-  badge.textContent = String(current + 1).padStart(2, '0');
-  dial.style.setProperty('--turn', (current * 120 - 35) + 'deg');
-  if (room) room.turnKnob(current);
-  if (burst) snow();
-  if (!reduce.matches) {
-    root.classList.remove('tuning'); void root.offsetWidth; root.classList.add('tuning');
-    setTimeout(() => root.classList.remove('tuning'), 700);
-  }
-  if (announce) status.textContent = `Channel ${current + 1}, ${names[id]}`;
-  if (focus) channels[current].querySelector('h1,h2').focus({ preventScroll: true });
+// Countdown to Wednesday 10am in Melbourne.
+const count = $('#count');
+function melbNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { day, mins: +p.hour * 60 + +p.minute };
 }
-channels.forEach(c => c.querySelector('h1,h2').setAttribute('tabindex', '-1'));
-
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  const i = ids.indexOf(a.hash.slice(1));
-  if (i < 0) return;
-  e.preventDefault();
-  history.replaceState(null, '', a.hash);
-  show(i, { focus: true });
-});
-addEventListener('hashchange', () => { const i = ids.indexOf(location.hash.slice(1)); if (i > -1) show(i); });
-dial.hidden = false;
-dial.addEventListener('click', () => {
-  show(current + 1);
-  history.replaceState(null, '', '#' + ids[current]);
-});
-
-/* ---------- a burst of static between channels ---------- */
-const snowCanvas = $('snow'), sctx = snowCanvas.getContext('2d');
-let snowImg = null;
-function snow() {
-  if (reduce.matches) return;
-  const { width: w, height: h } = snowCanvas;
-  snowImg = snowImg || sctx.createImageData(w, h);
-  const d = snowImg.data, bw = ['40', '50', '60'].includes(root.dataset.era);
-  for (let i = 0; i < d.length; i += 4) {
-    const v = Math.random() * 255;
-    d[i] = v; d[i + 1] = bw ? v : v * (0.85 + Math.random() * 0.3); d[i + 2] = bw ? v : v * (0.85 + Math.random() * 0.3); d[i + 3] = 255;
-  }
-  sctx.putImageData(snowImg, 0, 0);
-  snowCanvas.classList.remove('on'); void snowCanvas.offsetWidth; snowCanvas.classList.add('on');
+function tick() {
+  const { day, mins } = melbNow();
+  const start = 600, end = 740; // 10:00 to about 12:20
+  if (day === 3 && mins >= start && mins < end) { count.innerHTML = '<span class="dot" style="background:var(--pink)"></span> Aunty is on air right now. <a href="https://3wayfm.org.au/programs/aussie-as/">Tune in</a>'; return; }
+  let diff = ((3 - day + 7) % 7) * 1440 + start - mins;
+  if (diff <= 0) diff += 7 * 1440;
+  const d = Math.floor(diff / 1440), h = Math.floor(diff % 1440 / 60), m = diff % 60;
+  count.innerHTML = `Next show in <b>${d}</b>days <b>${h}</b>hrs <b>${m}</b>mins`;
 }
+tick(); setInterval(tick, 30000);
 
-/* ---------- eras ---------- */
-function setEra(value, { announce = true } = {}) {
-  if (!eras.includes(value)) value = '70';
-  root.dataset.era = value;
-  select.value = value;
-  const i = eras.indexOf(value);
-  back.setAttribute('aria-disabled', i === 0); fwd.setAttribute('aria-disabled', i === eras.length - 1);
-  note.innerHTML = '';
-  const b = document.createElement('b'); b.textContent = 'The room';
-  note.append(b, notes[value]);
-  save(ERA_KEY, value);
-  if (!reduce.matches) {
-    root.classList.remove('switching'); void root.offsetWidth; root.classList.add('switching');
-    setTimeout(() => root.classList.remove('switching'), 500);
-  }
-  if (announce) status.textContent = `TV era: ${select.selectedOptions[0].text}`;
-  syncRoom();
-}
-select.addEventListener('change', () => setEra(select.value));
-back.addEventListener('click', () => { const i = eras.indexOf(select.value); if (i > 0) setEra(eras[i - 1]); });
-fwd.addEventListener('click', () => { const i = eras.indexOf(select.value); if (i < eras.length - 1) setEra(eras[i + 1]); });
-$('era-controls').hidden = false;
-note.hidden = false;
-
-/* ---------- YouTube, only when asked ---------- */
-const stage = $('video-stage'), play = $('play');
-stage.hidden = false;
-play.addEventListener('click', () => {
+// Players load only when asked, so nothing calls out to Omny or YouTube until then.
+const player = $('#player');
+const srcs = {
+  radio: ['https://omny.fm/shows/aussie-as/playlists/podcast/embed?style=cover', 'Aussie As replays from 3WAY FM', 420],
+  video: ['https://www.youtube-nocookie.com/embed/ZvlSg5TjhW4?autoplay=1&rel=0', 'Aunty Tracey’s Cookies music video by Joyride', null]
+};
+document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
+  const [src, title, h] = srcs[b.dataset.play];
   const f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/ZvlSg5TjhW4?autoplay=1&rel=0';
-  f.title = 'Joyride: Aunty Tracey’s Cookies (official video)';
-  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.allowFullscreen = true;
-  stage.replaceChildren(f);
+  f.src = src; f.title = title; f.loading = 'lazy';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.style.height = h ? h + 'px' : ''; if (!h) f.style.aspectRatio = '16/9';
+  const close = document.createElement('button');
+  close.className = 'btn sm close'; close.type = 'button'; close.textContent = 'Close player';
+  close.addEventListener('click', () => { player.replaceChildren(); player.hidden = true; b.focus(); });
+  player.replaceChildren(f, close); player.hidden = false;
+  player.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   f.focus();
-});
-
-/* ---------- Aussie As replays, only when asked ---------- */
-// 3WAY FM publishes the show's replays through Omny Studio and uses this
-// same player on its own program page. Nothing from Omny loads before the
-// press, so the page stays light and makes no third-party requests.
-const replays = $('replay-stage'), playReplays = $('play-replays');
-replays.hidden = false;
-playReplays.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = 'https://omny.fm/shows/aussie-as/playlists/podcast/embed?style=cover';
-  f.title = 'Aussie As replays from 3WAY FM';
-  f.allow = 'autoplay; clipboard-write';
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  replays.replaceChildren(f);
-  f.focus();
-});
-
-/* ---------- the 3D room ---------- */
-let room = null, wanted = root.classList.contains('tv3d-pending'), booting = null, unavailable = false;
-const capable = 'WebGL2RenderingContext' in window;
-
-async function syncRoom() {
-  if (!room || !wanted) { if (room) room.clear(); root.classList.remove('tv3d', 'tv3d-pending'); return; }
-  const era = root.dataset.era;
-  root.classList.add('tv3d-pending');
-  const ok = await room.setEra(era);
-  if (root.dataset.era !== era || !room) return;
-  // an era without a 3D set shows the flat one
-  root.classList.toggle('tv3d', ok);
-  root.classList.toggle('tv3d-pending', ok);
-  if (ok) room.turnKnob(current); else room.clear();
-}
-
-async function boot() {
-  if (booting) return booting;
-  booting = (async () => {
-    ident.textContent = 'Warming up';
-    try {
-      const { start } = await import('./tv3d/engine.js');
-      root.classList.add('tv3d-pending');
-      room = start(engineArgs());
-      if (!room) throw new Error('no WebGL2');
-      const ok = await room.init(root.dataset.era);
-      if (!ok) throw new Error('this device would struggle');
-      room.turnKnob(current);
-      await syncRoom();
-      return true;
-    } catch (err) {
-      console.info('Showing the flat TV:', err.message);
-      if (room) room.stop();
-      room = null; wanted = false; unavailable = true;
-      root.classList.remove('tv3d', 'tv3d-pending');
-      viewBtn.setAttribute('aria-pressed', 'false');
-      $('view-controls').hidden = true;
-      return false;
-    } finally {
-      ident.textContent = 'On air';
-    }
-  })();
-  return booting;
-}
-function engineArgs() {
-  return { stage: $('stage'), canvas: $('room3d'), tv: $('tv'), face: $('face'), dial, reducedMotion: reduce.matches, force: +(new URLSearchParams(location.search).get('force') || 0) };
-}
-
-if (capable) {
-  $('view-controls').hidden = false;
-  viewBtn.setAttribute('aria-pressed', String(wanted));
-  viewBtn.addEventListener('click', async () => {
-    wanted = viewBtn.getAttribute('aria-pressed') !== 'true';
-    viewBtn.setAttribute('aria-pressed', String(wanted));
-    save(VIEW_KEY, wanted ? '3d' : 'flat');
-    if (wanted && !room) { booting = null; const ok = await boot(); status.textContent = ok ? '3D room on' : 'The 3D room is not available on this device'; }
-    else { syncRoom(); status.textContent = wanted ? '3D room on' : '3D room off'; }
-  });
-}
-
-setEra(root.dataset.era, { announce: false });
-show(current, { announce: false, burst: false });
-if (wanted) {
-  // let the page paint first, then build the room
-  (window.requestIdleCallback || setTimeout)(() => boot(), { timeout: 600 });
-}
+}));
